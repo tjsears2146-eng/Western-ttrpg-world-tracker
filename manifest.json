@@ -1,0 +1,10 @@
+{
+  "name": "Dust Ledger",
+  "short_name": "Dust Ledger",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#110c09",
+  "theme_color": "#1c120d",
+  "description": "A living consequence web for frontier TTRPGs.",
+  "icons": []
+}

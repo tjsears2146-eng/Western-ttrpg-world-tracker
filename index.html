@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1c120d" />
+  <title>Dust Ledger</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Dust Ledger</h1>
+      <p>A living consequence web for frontier TTRPGs</p>
+    </div>
+    <button id="advanceTimeBtn" class="primary">Advance Time</button>
+  </header>
+
+  <main class="layout">
+    <section class="panel status-panel">
+      <h2>Campaign Clock</h2>
+      <div class="clock">
+        <span id="currentTick">Tick 0</span>
+        <span id="currentPhase">Morning</span>
+      </div>
+      <div class="rep-grid" id="reputationGrid"></div>
+      <div class="button-row">
+        <button id="saveBtn">Save</button>
+        <button id="resetBtn">Reset World</button>
+        <button id="exportBtn">Export</button>
+        <label class="file-label">
+          Import
+          <input id="importInput" type="file" accept="application/json" hidden>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Log Player Action</h2>
+      <form id="actionForm">
+        <label>
+          Action Type
+          <select id="actionType">
+            <option value="npc_saved">NPC Saved</option>
+            <option value="npc_killed">NPC Killed</option>
+            <option value="npc_spared">NPC Spared</option>
+            <option value="public_mercy">Public Mercy</option>
+            <option value="public_violence">Public Violence</option>
+            <option value="secret_deal">Secret Deal</option>
+            <option value="church_helped">Church Helped</option>
+            <option value="law_helped">Law Helped</option>
+            <option value="outlaw_helped">Outlaw Helped</option>
+            <option value="custom">Custom</option>
+          </select>
+        </label>
+
+        <label>
+          Primary Node
+          <select id="targetNode"></select>
+        </label>
+
+        <label>
+          Public?
+          <select id="isPublic">
+            <option value="true">Yes, people saw it</option>
+            <option value="false">No, hidden for now</option>
+          </select>
+        </label>
+
+        <label>
+          Description
+          <textarea id="actionDescription" placeholder="Example: The posse cut Red Jack loose beneath the hanging tree."></textarea>
+        </label>
+
+        <button class="primary" type="submit">Fire Ripple</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>World Web</h2>
+      <div class="web-toolbar">
+        <button data-filter="all" class="filter active">All</button>
+        <button data-filter="npc" class="filter">NPCs</button>
+        <button data-filter="faction" class="filter">Factions</button>
+        <button data-filter="place" class="filter">Places</button>
+        <button data-filter="event" class="filter">Events</button>
+        <button data-filter="rumor" class="filter">Rumors</button>
+      </div>
+      <div id="webCanvas" class="web-canvas"></div>
+    </section>
+
+    <section class="panel detail-panel">
+      <h2>Selected Node</h2>
+      <div id="nodeDetails" class="node-details">Tap a node on the web.</div>
+    </section>
+
+    <section class="panel">
+      <h2>Ripple Log</h2>
+      <div id="rippleLog" class="log"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Folklore Ledger</h2>
+      <div id="folkloreLog" class="log"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Scheduled Consequences</h2>
+      <div id="scheduleLog" class="log"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Runs locally. Saves to this browser with localStorage. Export often, because technology is a treacherous little bastard.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
